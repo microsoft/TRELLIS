@@ -278,12 +278,12 @@ options:
 
 #### Single-node Training
 
-To train a image-to-3D stage 2 model with a single machine.
+To train the structured latent (SLat) VAE mesh decoder on a single machine:
 ```sh
 python train.py \
   --config configs/vae/slat_vae_dec_mesh_swin8_B_64l8_fp16.json \
   --output_dir outputs/slat_vae_dec_mesh_swin8_B_64l8_fp16_1node \
-  --data_dir /path/to/your/dataset1,/path/to/your/dataset2 \
+  --data_dir /path/to/your/dataset1,/path/to/your/dataset2
 ```
 The script will automatically distribute the training across all available GPUs. Specify the number of GPUs with the `--num_gpus` flag if you want to limit the number of GPUs used.
 
